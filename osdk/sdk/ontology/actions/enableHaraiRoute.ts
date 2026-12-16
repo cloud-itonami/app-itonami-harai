@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enableHaraiRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace enableHaraiRoute {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,26 +53,38 @@ export namespace enableHaraiRoute {
       nullable: false;
       type: 'string';
     };
-    isEnabled: {
-      displayName: 'IsEnabled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    pathPattern: {
-      displayName: 'PathPattern';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    lastActivatedAt: {
+      displayName: 'LastActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     priority: {
       displayName: 'Priority';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
-    routeId: {
-      displayName: 'RouteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routePath: {
+      displayName: 'RoutePath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,12 +104,16 @@ export namespace enableHaraiRoute {
   };
 
   /**
-   * Enables a routing rule so that matching payment requests are dispatched to the designated handler.
+   * Activates a harai route so that it can respond to incoming payment or settlement requests.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -93,13 +121,17 @@ export namespace enableHaraiRoute {
 
     readonly handlerRef: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly pathPattern: ActionParam.PrimitiveType<'string'>;
+    readonly lastActivatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly priority: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routeId: ActionParam.PrimitiveType<'string'>;
+    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly routePath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace enableHaraiRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables a routing rule so that matching payment requests are dispatched to the designated handler.
+     * Activates a harai route so that it can respond to incoming payment or settlement requests.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enableHaraiRoute.Params,
@@ -124,28 +156,32 @@ export namespace enableHaraiRoute {
 }
 
 /**
- * Enables a routing rule so that matching payment requests are dispatched to the designated handler.
+ * Activates a harai route so that it can respond to incoming payment or settlement requests.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} handlerRef
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
- * @param {ActionParam.PrimitiveType<"string">} pathPattern
- * @param {ActionParam.PrimitiveType<"integer">} priority
- * @param {ActionParam.PrimitiveType<"string">} routeId
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [priority]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routePath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enableHaraiRoute extends ActionDefinition<enableHaraiRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enableHaraiRoute';
-    description: 'Enables a routing rule so that matching payment requests are dispatched to the designated handler.';
+    description: 'Activates a harai route so that it can respond to incoming payment or settlement requests.';
     displayName: 'Enable Harai Route';
     modifiedEntities: {
       HaraiRoute: {

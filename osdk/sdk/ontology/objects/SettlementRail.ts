@@ -1,10 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LedgerEntry } from './LedgerEntry.js';
 import type { HaraiRoute } from './HaraiRoute.js';
-import type { SurfaceVerification } from './SurfaceVerification.js';
-import type { KotobaRegistry } from './KotobaRegistry.js';
+import type { LedgerEntry } from './LedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,35 +18,46 @@ import type {
 
 export namespace SettlementRail {
   export type PropertyKeys =
-    | 'clearingCycleMinutes'
+    | 'activatedAt'
+    | 'canonicalTargetId'
+    | 'clearingCurrency'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastActivatedAt'
-    | 'railId'
-    | 'railName'
-    | 'registryId'
-    | 'routeId'
+    | 'isActivated'
+    | 'maxSettlementAmount'
+    | 'ontologyVerificationState'
+    | 'railCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly carriedEntries: LedgerEntry.ObjectSet;
-    readonly coveringVerification: $SingleLinkAccessor<SurfaceVerification>;
-    readonly definingRegistry: $SingleLinkAccessor<KotobaRegistry>;
-    readonly dispatchingRoute: $SingleLinkAccessor<HaraiRoute>;
+    readonly haraiRoutes: $SingleLinkAccessor<HaraiRoute>;
+    readonly ledgerEntries: LedgerEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClearingCycleMinutes'
+     *   display name: 'ActivatedAt'
      */
-    readonly clearingCycleMinutes: $PropType['integer'] | undefined;
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClearingCurrency'
+     */
+    readonly clearingCurrency: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +73,12 @@ export namespace SettlementRail {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,39 +91,33 @@ export namespace SettlementRail {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsActivated'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isActivated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActivatedAt'
+     *   display name: 'MaxSettlementAmount'
      */
-    readonly lastActivatedAt: $PropType['timestamp'] | undefined;
+    readonly maxSettlementAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RailId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly railId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RailName'
+     *   display name: 'RailCode'
      */
-    readonly railName: $PropType['string'] | undefined;
+    readonly railCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RouteId'
-     */
-    readonly routeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,12 +130,6 @@ export namespace SettlementRail {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationId'
-     */
-    readonly verificationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,16 +151,16 @@ export interface SettlementRail extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SettlementRail';
-  primaryKeyApiName: 'railId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SettlementRail.ObjectSet;
     props: SettlementRail.Props;
     linksType: SettlementRail.Links;
     strictProps: SettlementRail.StrictProps;
-    requiredProps: 'railId';
+    requiredProps: 'entityId';
     apiName: 'SettlementRail';
-    description: 'A named settlement rail (清算路) that routes payment clearing between counterparties.';
+    description: 'A settlement rail representing a payment clearing channel through which funds are transferred between parties.';
     displayName: 'Settlement Rail';
     icon: {
       type: 'blueprint';
@@ -166,27 +169,37 @@ export interface SettlementRail extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carriedEntries: $ObjectMetadata.Link<LedgerEntry, true>;
-      coveringVerification: $ObjectMetadata.Link<SurfaceVerification, false>;
-      definingRegistry: $ObjectMetadata.Link<KotobaRegistry, false>;
-      dispatchingRoute: $ObjectMetadata.Link<HaraiRoute, false>;
+      haraiRoutes: $ObjectMetadata.Link<HaraiRoute, false>;
+      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'railId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClearingCycleMinutes'
+       *   display name: 'ActivatedAt'
        */
-      clearingCycleMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClearingCurrency'
+       */
+      clearingCurrency: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +215,12 @@ export interface SettlementRail extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -214,39 +233,33 @@ export interface SettlementRail extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsActivated'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActivated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActivatedAt'
+       *   display name: 'MaxSettlementAmount'
        */
-      lastActivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      maxSettlementAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RailId'
+       *   display name: 'OntologyVerificationState'
        */
-      railId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RailName'
+       *   display name: 'RailCode'
        */
-      railName: $PropertyDef<'string', 'nullable', 'single'>;
+      railCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      registryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RouteId'
-       */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,16 +272,10 @@ export interface SettlementRail extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationId'
-       */
-      verificationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SettlementRail';
     status: 'ACTIVE';
-    titleProperty: 'railId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -278,7 +285,7 @@ export const SettlementRail = {
   type: 'object',
   apiName: 'SettlementRail',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'railId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SettlementRail',

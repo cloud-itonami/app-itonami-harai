@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SettlementRail } from './SettlementRail.js';
+import type { KotobaRegistry } from './KotobaRegistry.js';
+import type { HaraiRoute } from './HaraiRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,33 @@ import type {
 
 export namespace SurfaceVerification {
   export type PropertyKeys =
-    | 'allPassed'
+    | 'canonicalTargetId'
     | 'checkedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'failCount'
+    | 'fileCount'
     | 'governanceStatus'
-    | 'passCount'
+    | 'ontologyVerificationState'
+    | 'passed'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationId';
+    | 'verificationDigest';
 
   export interface Links {
-    readonly coveredRails: SettlementRail.ObjectSet;
+    readonly haraiRoutes: $SingleLinkAccessor<HaraiRoute>;
+    readonly kotobaRegistry: $SingleLinkAccessor<KotobaRegistry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllPassed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allPassed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +66,21 @@ export namespace SurfaceVerification {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FailCount'
+     *   display name: 'FileCount'
      */
-    readonly failCount: $PropType['integer'] | undefined;
+    readonly fileCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +90,21 @@ export namespace SurfaceVerification {
     /**
      *   property status: active
      *
-     *   display name: 'PassCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Passed'
+     */
+    readonly passed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +120,9 @@ export namespace SurfaceVerification {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationId'
+     *   display name: 'VerificationDigest'
      */
-    readonly verificationId: $PropType['string'];
+    readonly verificationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -121,16 +144,16 @@ export interface SurfaceVerification extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SurfaceVerification';
-  primaryKeyApiName: 'verificationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SurfaceVerification.ObjectSet;
     props: SurfaceVerification.Props;
     linksType: SurfaceVerification.Links;
     strictProps: SurfaceVerification.StrictProps;
-    requiredProps: 'verificationId';
+    requiredProps: 'entityId';
     apiName: 'SurfaceVerification';
-    description: 'A verification run that checks the deployed bundle against source tree expectations.';
+    description: 'A verification run that checks the integrity and correctness of the harai appview surface against the source tree.';
     displayName: 'Surface Verification';
     icon: {
       type: 'blueprint';
@@ -139,24 +162,25 @@ export interface SurfaceVerification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredRails: $ObjectMetadata.Link<SettlementRail, true>;
+      haraiRoutes: $ObjectMetadata.Link<HaraiRoute, false>;
+      kotobaRegistry: $ObjectMetadata.Link<KotobaRegistry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'verificationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllPassed'
+       *   display name: 'CanonicalTargetId'
        */
-      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +202,21 @@ export interface SurfaceVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FailCount'
+       *   display name: 'FileCount'
        */
-      failCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      fileCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +226,21 @@ export interface SurfaceVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassCount'
+       *   display name: 'OntologyVerificationState'
        */
-      passCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Passed'
+       */
+      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,13 +256,13 @@ export interface SurfaceVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationId'
+       *   display name: 'VerificationDigest'
        */
-      verificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SurfaceVerification';
     status: 'ACTIVE';
-    titleProperty: 'verificationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +272,7 @@ export const SurfaceVerification = {
   type: 'object',
   apiName: 'SurfaceVerification',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'verificationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SurfaceVerification',

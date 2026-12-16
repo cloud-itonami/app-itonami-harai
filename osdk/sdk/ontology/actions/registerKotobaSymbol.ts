@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerKotobaSymbol {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace registerKotobaSymbol {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,32 +47,38 @@ export namespace registerKotobaSymbol {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    registeredSymbols: {
-      displayName: 'RegisteredSymbols';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    registryId: {
-      displayName: 'RegistryId';
+    symbolName: {
+      displayName: 'SymbolName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registryVersion: {
-      displayName: 'RegistryVersion';
+    symbolType: {
+      displayName: 'SymbolType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,39 +95,53 @@ export namespace registerKotobaSymbol {
       nullable: false;
       type: 'string';
     };
+    version: {
+      displayName: 'Version';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
   };
 
   /**
-   * Registers a new domain symbol in the kotoba TypeScript ledger library registry.
+   * Registers a new kotoba symbol in the registry for domain governance and semantic binding.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRegistered: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registeredSymbols: ActionParam.PrimitiveType<'integer'>;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly registryId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registryVersion: ActionParam.PrimitiveType<'string'>;
+    readonly symbolName: ActionParam.PrimitiveType<'string'>;
+
+    readonly symbolType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly version?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new domain symbol in the kotoba TypeScript ledger library registry.
+     * Registers a new kotoba symbol in the registry for domain governance and semantic binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerKotobaSymbol.Params,
@@ -124,28 +156,32 @@ export namespace registerKotobaSymbol {
 }
 
 /**
- * Registers a new domain symbol in the kotoba TypeScript ledger library registry.
+ * Registers a new kotoba symbol in the registry for domain governance and semantic binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"integer">} registeredSymbols
- * @param {ActionParam.PrimitiveType<"string">} registryId
- * @param {ActionParam.PrimitiveType<"string">} registryVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} isRegistered
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} symbolName
+ * @param {ActionParam.PrimitiveType<"string">} symbolType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} [version]
  */
 export interface registerKotobaSymbol extends ActionDefinition<registerKotobaSymbol.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerKotobaSymbol';
-    description: 'Registers a new domain symbol in the kotoba TypeScript ledger library registry.';
+    description: 'Registers a new kotoba symbol in the registry for domain governance and semantic binding.';
     displayName: 'Register Kotoba Symbol';
     modifiedEntities: {
       KotobaRegistry: {

@@ -17,30 +17,39 @@ import type {
 
 export namespace LedgerEntry {
   export type PropertyKeys =
-    | 'amountYen'
+    | 'amount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currencyCode'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
+    | 'entrySequence'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReversed'
+    | 'ontologyVerificationState'
     | 'postedAt'
-    | 'railId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carryingRail: $SingleLinkAccessor<SettlementRail>;
+    readonly settlementRail: $SingleLinkAccessor<SettlementRail>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmountYen'
+     *   display name: 'Amount'
      */
-    readonly amountYen: $PropType['integer'] | undefined;
+    readonly amount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +71,15 @@ export namespace LedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'];
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntrySequence'
+     */
+    readonly entrySequence: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace LedgerEntry {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PostedAt'
      */
     readonly postedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RailId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly railId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LedgerEntry';
-  primaryKeyApiName: 'entryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LedgerEntry.ObjectSet;
     props: LedgerEntry.Props;
     linksType: LedgerEntry.Links;
     strictProps: LedgerEntry.StrictProps;
-    requiredProps: 'entryId';
+    requiredProps: 'entityId';
     apiName: 'LedgerEntry';
-    description: 'An immutable entry in the harai ledger recording a payment or clearing event.';
+    description: 'An immutable record of a payment or settlement posting within the kotoba ledger.';
     displayName: 'Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,30 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carryingRail: $ObjectMetadata.Link<SettlementRail, false>;
+      settlementRail: $ObjectMetadata.Link<SettlementRail, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmountYen'
+       *   display name: 'Amount'
        */
-      amountYen: $PropertyDef<'integer', 'nullable', 'single'>;
+      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +212,15 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntrySequence'
+       */
+      entrySequence: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PostedAt'
        */
       postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RailId'
+       *   display name: 'RepositoryAnchorId'
        */
-      railId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface LedgerEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.LedgerEntry';
     status: 'ACTIVE';
-    titleProperty: 'entryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const LedgerEntry = {
   type: 'object',
   apiName: 'LedgerEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LedgerEntry',

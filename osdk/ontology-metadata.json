@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-settlement-rail": {
       "apiName": "activate-settlement-rail",
-      "description": "Activates a settlement rail and records the activation timestamp.",
+      "description": "Activates a settlement rail to permit clearing operations through the specified channel.",
       "displayName": "Activate Settlement Rail",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
-        "clearingCycleMinutes": {
+        "activatedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ClearingCycleMinutes",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clearingCurrency": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClearingCurrency",
           "required": true,
           "typeClasses": []
         },
@@ -35,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,57 +127,48 @@
             }
           }
         },
-        "isActive": {
+        "isActivated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsActivated",
           "required": true,
           "typeClasses": []
         },
-        "lastActivatedAt": {
+        "maxSettlementAmount": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "LastActivatedAt",
+          "displayName": "MaxSettlementAmount",
           "required": false,
           "typeClasses": []
         },
-        "railId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RailId",
-          "required": true,
-          "typeClasses": []
-        },
-        "railName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RailName",
-          "required": true,
-          "typeClasses": []
-        },
-        "registryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RegistryId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "routeId": {
+        "railCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteId",
+          "displayName": "RailCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -171,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verificationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerificationId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.activate-settlement-rail",
@@ -187,7 +196,7 @@
     },
     "enable-harai-route": {
       "apiName": "enable-harai-route",
-      "description": "Enables a routing rule so that matching payment requests are dispatched to the designated handler.",
+      "description": "Activates a harai route so that it can respond to incoming payment or settlement requests.",
       "displayName": "Enable Harai Route",
       "operations": [
         {
@@ -196,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -211,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -285,22 +312,31 @@
           "required": true,
           "typeClasses": []
         },
-        "isEnabled": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnabled",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastActivatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastActivatedAt",
           "required": false,
           "typeClasses": []
         },
-        "pathPattern": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PathPattern",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "priority": {
@@ -309,15 +345,24 @@
           },
           "description": "",
           "displayName": "Priority",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "routeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoutePath",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +390,7 @@
     },
     "post-settlement-entry": {
       "apiName": "post-settlement-entry",
-      "description": "Posts a new immutable ledger entry recording a payment or clearing event on the harai rail.",
+      "description": "Posts a new immutable ledger entry recording a settlement amount on a given rail.",
       "displayName": "Post Settlement Entry",
       "operations": [
         {
@@ -354,13 +399,22 @@
         }
       ],
       "parameters": {
-        "amountYen": {
+        "amount": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AmountYen",
+          "displayName": "Amount",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -390,12 +444,21 @@
           "required": true,
           "typeClasses": []
         },
-        "entryId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entrySequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EntrySequence",
           "required": true,
           "typeClasses": []
         },
@@ -470,21 +533,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "postedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "PostedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "railId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RailId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +584,7 @@
     },
     "register-kotoba-symbol": {
       "apiName": "register-kotoba-symbol",
-      "description": "Registers a new domain symbol in the kotoba TypeScript ledger library registry.",
+      "description": "Registers a new kotoba symbol in the registry for domain governance and semantic binding.",
       "displayName": "Register Kotoba Symbol",
       "operations": [
         {
@@ -521,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -536,6 +617,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -601,48 +691,57 @@
             }
           }
         },
-        "isPublished": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "IsRegistered",
           "required": true,
           "typeClasses": []
         },
-        "publishedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "RegisteredAt",
           "required": false,
           "typeClasses": []
         },
-        "registeredSymbols": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RegisteredSymbols",
-          "required": true,
-          "typeClasses": []
-        },
-        "registryId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistryId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "registryVersion": {
+        "symbolName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistryVersion",
+          "displayName": "SymbolName",
+          "required": true,
+          "typeClasses": []
+        },
+        "symbolType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SymbolType",
           "required": true,
           "typeClasses": []
         },
@@ -663,6 +762,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "version": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Version",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.register-kotoba-symbol",
@@ -670,7 +778,7 @@
     },
     "run-surface-verification": {
       "apiName": "run-surface-verification",
-      "description": "Executes verify-harai-surface checks against the deployed bundle and records results.",
+      "description": "Executes a surface verification run to check the integrity of the harai appview against the source tree.",
       "displayName": "Run Surface Verification",
       "operations": [
         {
@@ -679,12 +787,12 @@
         }
       ],
       "parameters": {
-        "allPassed": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AllPassed",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -715,6 +823,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -742,13 +859,13 @@
             }
           }
         },
-        "failCount": {
+        "fileCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "FailCount",
-          "required": true,
+          "displayName": "FileCount",
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -786,13 +903,31 @@
             }
           }
         },
-        "passCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PassCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Passed",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -813,12 +948,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verificationId": {
+        "verificationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerificationId",
+          "displayName": "VerificationDigest",
           "required": true,
           "typeClasses": []
         }
@@ -829,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-harai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HaraiRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1075,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "dispatchedRails",
+          "apiName": "settlementRails",
           "cardinality": "MANY",
-          "displayName": "dispatchedRails",
-          "linkTypeRid": "ri.HaraiRoute.route-dispatches-to-rail.SettlementRail",
+          "displayName": "settlementRails",
+          "linkTypeRid": "ri.HaraiRoute.harai-route-settlement-rail.SettlementRail",
           "objectTypeApiName": "SettlementRail",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "surfaceVerifications",
+          "cardinality": "MANY",
+          "displayName": "surfaceVerifications",
+          "linkTypeRid": "ri.HaraiRoute.harai-route-surface-verification.SurfaceVerification",
+          "objectTypeApiName": "SurfaceVerification",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.harai-payment-settlement-to-repository-anchor.HaraiRoute",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.harai-payment-settlement-to-canonical-parent.HaraiRoute",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -960,7 +1113,7 @@
         "aliases": [],
         "apiName": "HaraiRoute",
         "datasources": [],
-        "description": "A routing rule that determines which handler responds to an incoming payment request.",
+        "description": "A routing decision that determines which handler responds to an incoming payment or settlement request.",
         "displayName": "Harai Route",
         "icon": {
           "color": "#2D72D2",
@@ -968,8 +1121,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "routeId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HaraiRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -988,6 +1153,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.HaraiRoute.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HaraiRoute.entityId",
             "status": {
               "type": "active"
             },
@@ -1030,24 +1207,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnabled",
-            "rid": "ri.HaraiRoute.isEnabled",
+            "displayName": "IsActive",
+            "rid": "ri.HaraiRoute.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pathPattern": {
+          "lastActivatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastActivatedAt",
+            "rid": "ri.HaraiRoute.lastActivatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PathPattern",
-            "rid": "ri.HaraiRoute.pathPattern",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HaraiRoute.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1066,12 +1255,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.HaraiRoute.routeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HaraiRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutePath",
+            "rid": "ri.HaraiRoute.routePath",
             "status": {
               "type": "active"
             },
@@ -1105,14 +1306,14 @@
         },
         "rid": "ri.HaraiRoute",
         "status": "ACTIVE",
-        "titleProperty": "routeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KotobaRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1121,11 +1322,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "definedRails",
+          "apiName": "surfaceVerifications",
           "cardinality": "MANY",
-          "displayName": "definedRails",
-          "linkTypeRid": "ri.KotobaRegistry.registry-defines-rail.SettlementRail",
-          "objectTypeApiName": "SettlementRail",
+          "displayName": "surfaceVerifications",
+          "linkTypeRid": "ri.KotobaRegistry.kotoba-registry-surface-verification.SurfaceVerification",
+          "objectTypeApiName": "SurfaceVerification",
           "status": "ACTIVE"
         }
       ],
@@ -1133,7 +1334,7 @@
         "aliases": [],
         "apiName": "KotobaRegistry",
         "datasources": [],
-        "description": "The kotoba TypeScript ledger library registry that defines domain identifiers and capabilities.",
+        "description": "A registry of kotoba symbols (S-form identifiers) used for domain governance and semantic binding.",
         "displayName": "Kotoba Registry",
         "icon": {
           "color": "#2D72D2",
@@ -1141,8 +1342,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "registryId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaRegistry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1161,6 +1374,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KotobaRegistry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KotobaRegistry.entityId",
             "status": {
               "type": "active"
             },
@@ -1191,60 +1416,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.KotobaRegistry.isPublished",
+            "displayName": "IsRegistered",
+            "rid": "ri.KotobaRegistry.isRegistered",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaRegistry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.KotobaRegistry.publishedAt",
+            "displayName": "RegisteredAt",
+            "rid": "ri.KotobaRegistry.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredSymbols": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RegisteredSymbols",
-            "rid": "ri.KotobaRegistry.registeredSymbols",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "registryId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistryId",
-            "rid": "ri.KotobaRegistry.registryId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaRegistry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registryVersion": {
+          "symbolName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistryVersion",
-            "rid": "ri.KotobaRegistry.registryVersion",
+            "displayName": "SymbolName",
+            "rid": "ri.KotobaRegistry.symbolName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "symbolType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SymbolType",
+            "rid": "ri.KotobaRegistry.symbolType",
             "status": {
               "type": "active"
             },
@@ -1274,18 +1511,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "version": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Version",
+            "rid": "ri.KotobaRegistry.version",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KotobaRegistry",
         "status": "ACTIVE",
-        "titleProperty": "registryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1294,11 +1543,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "carryingRail",
+          "apiName": "settlementRail",
           "cardinality": "ONE",
-          "displayName": "carryingRail",
-          "foreignKeyPropertyApiName": "railId",
-          "linkTypeRid": "ri.SettlementRail.rail-carries-entry.LedgerEntry",
+          "displayName": "settlementRail",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SettlementRail.settlement-rail-ledger-entry.LedgerEntry",
           "objectTypeApiName": "SettlementRail",
           "status": "ACTIVE"
         }
@@ -1307,7 +1556,7 @@
         "aliases": [],
         "apiName": "LedgerEntry",
         "datasources": [],
-        "description": "An immutable entry in the harai ledger recording a payment or clearing event.",
+        "description": "An immutable record of a payment or settlement posting within the kotoba ledger.",
         "displayName": "Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1315,14 +1564,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "entityId",
         "properties": {
-          "amountYen": {
+          "amount": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "AmountYen",
-            "rid": "ri.LedgerEntry.amountYen",
+            "displayName": "Amount",
+            "rid": "ri.LedgerEntry.amount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1365,12 +1626,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.LedgerEntry.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.LedgerEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entrySequence": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EntrySequence",
+            "rid": "ri.LedgerEntry.entrySequence",
             "status": {
               "type": "active"
             },
@@ -1413,6 +1686,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "postedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1425,12 +1710,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "railId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RailId",
-            "rid": "ri.LedgerEntry.railId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1464,14 +1749,14 @@
         },
         "rid": "ri.LedgerEntry",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SettlementRail": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1480,38 +1765,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "carriedEntries",
-          "cardinality": "MANY",
-          "displayName": "carriedEntries",
-          "linkTypeRid": "ri.SettlementRail.rail-carries-entry.LedgerEntry",
-          "objectTypeApiName": "LedgerEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "dispatchingRoute",
+          "apiName": "haraiRoutes",
           "cardinality": "ONE",
-          "displayName": "dispatchingRoute",
-          "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.HaraiRoute.route-dispatches-to-rail.SettlementRail",
+          "displayName": "haraiRoutes",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HaraiRoute.harai-route-settlement-rail.SettlementRail",
           "objectTypeApiName": "HaraiRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveringVerification",
-          "cardinality": "ONE",
-          "displayName": "coveringVerification",
-          "foreignKeyPropertyApiName": "verificationId",
-          "linkTypeRid": "ri.SurfaceVerification.verification-covers-rail.SettlementRail",
-          "objectTypeApiName": "SurfaceVerification",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "definingRegistry",
-          "cardinality": "ONE",
-          "displayName": "definingRegistry",
-          "foreignKeyPropertyApiName": "registryId",
-          "linkTypeRid": "ri.KotobaRegistry.registry-defines-rail.SettlementRail",
-          "objectTypeApiName": "KotobaRegistry",
+          "apiName": "ledgerEntries",
+          "cardinality": "MANY",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.SettlementRail.settlement-rail-ledger-entry.LedgerEntry",
+          "objectTypeApiName": "LedgerEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1519,7 +1786,7 @@
         "aliases": [],
         "apiName": "SettlementRail",
         "datasources": [],
-        "description": "A named settlement rail (清算路) that routes payment clearing between counterparties.",
+        "description": "A settlement rail representing a payment clearing channel through which funds are transferred between parties.",
         "displayName": "Settlement Rail",
         "icon": {
           "color": "#2D72D2",
@@ -1527,14 +1794,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "railId",
+        "primaryKey": "entityId",
         "properties": {
-          "clearingCycleMinutes": {
+          "activatedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "ClearingCycleMinutes",
-            "rid": "ri.SettlementRail.clearingCycleMinutes",
+            "displayName": "ActivatedAt",
+            "rid": "ri.SettlementRail.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SettlementRail.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clearingCurrency": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClearingCurrency",
+            "rid": "ri.SettlementRail.clearingCurrency",
             "status": {
               "type": "active"
             },
@@ -1565,6 +1856,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SettlementRail.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1589,72 +1892,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isActivated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.SettlementRail.isActive",
+            "displayName": "IsActivated",
+            "rid": "ri.SettlementRail.isActivated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActivatedAt": {
+          "maxSettlementAmount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "LastActivatedAt",
-            "rid": "ri.SettlementRail.lastActivatedAt",
+            "displayName": "MaxSettlementAmount",
+            "rid": "ri.SettlementRail.maxSettlementAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "railId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RailId",
-            "rid": "ri.SettlementRail.railId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "railName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RailName",
-            "rid": "ri.SettlementRail.railName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SettlementRail.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registryId": {
+          "railCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistryId",
-            "rid": "ri.SettlementRail.registryId",
+            "displayName": "RailCode",
+            "rid": "ri.SettlementRail.railCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.SettlementRail.routeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SettlementRail.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1684,30 +1975,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationId",
-            "rid": "ri.SettlementRail.verificationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SettlementRail",
         "status": "ACTIVE",
-        "titleProperty": "railId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SurfaceVerification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1716,11 +1995,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredRails",
-          "cardinality": "MANY",
-          "displayName": "coveredRails",
-          "linkTypeRid": "ri.SurfaceVerification.verification-covers-rail.SettlementRail",
-          "objectTypeApiName": "SettlementRail",
+          "apiName": "kotobaRegistry",
+          "cardinality": "ONE",
+          "displayName": "kotobaRegistry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotobaRegistry.kotoba-registry-surface-verification.SurfaceVerification",
+          "objectTypeApiName": "KotobaRegistry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "haraiRoutes",
+          "cardinality": "ONE",
+          "displayName": "haraiRoutes",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HaraiRoute.harai-route-surface-verification.SurfaceVerification",
+          "objectTypeApiName": "HaraiRoute",
           "status": "ACTIVE"
         }
       ],
@@ -1728,7 +2017,7 @@
         "aliases": [],
         "apiName": "SurfaceVerification",
         "datasources": [],
-        "description": "A verification run that checks the deployed bundle against source tree expectations.",
+        "description": "A verification run that checks the integrity and correctness of the harai appview surface against the source tree.",
         "displayName": "Surface Verification",
         "icon": {
           "color": "#2D72D2",
@@ -1736,14 +2025,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "verificationId",
+        "primaryKey": "entityId",
         "properties": {
-          "allPassed": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AllPassed",
-            "rid": "ri.SurfaceVerification.allPassed",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SurfaceVerification.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1786,6 +2075,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SurfaceVerification.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1798,12 +2099,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "failCount": {
+          "fileCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "FailCount",
-            "rid": "ri.SurfaceVerification.failCount",
+            "displayName": "FileCount",
+            "rid": "ri.SurfaceVerification.fileCount",
             "status": {
               "type": "active"
             },
@@ -1822,12 +2123,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PassCount",
-            "rid": "ri.SurfaceVerification.passCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SurfaceVerification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Passed",
+            "rid": "ri.SurfaceVerification.passed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SurfaceVerification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1858,12 +2183,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationId": {
+          "verificationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerificationId",
-            "rid": "ri.SurfaceVerification.verificationId",
+            "displayName": "VerificationDigest",
+            "rid": "ri.SurfaceVerification.verificationDigest",
             "status": {
               "type": "active"
             },
@@ -1873,57 +2198,179 @@
         },
         "rid": "ri.SurfaceVerification",
         "status": "ACTIVE",
-        "titleProperty": "verificationId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "haraiPaymentSettlementGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "haraiPaymentSettlementGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.harai-payment-settlement-to-repository-anchor.HaraiRoute",
+          "objectTypeApiName": "HaraiRoute",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "haraiPaymentSettlementDomainItems",
+          "cardinality": "MANY",
+          "displayName": "haraiPaymentSettlementDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.harai-payment-settlement-to-canonical-parent.HaraiRoute",
+          "objectTypeApiName": "HaraiRoute",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHarai",
-    "description": "Ontology for the harai (払い) appview covering payment settlement clearing, ledger entries, and routing surfaces within the itonami finance domain.",
+    "description": "Ontology for the harai (払い) appview covering payment routes, settlement rails, ledger entries, kotoba symbol registration, and surface verification for the payment-settlement clearing domain.",
     "displayName": "Harai Payment & Settlement Clearing",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-harai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

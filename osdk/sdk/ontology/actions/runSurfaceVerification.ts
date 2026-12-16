@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runSurfaceVerification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allPassed: {
-      displayName: 'AllPassed';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     checkedAt: {
       displayName: 'CheckedAt';
@@ -35,16 +35,22 @@ export namespace runSurfaceVerification {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    failCount: {
-      displayName: 'FailCount';
+    fileCount: {
+      displayName: 'FileCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     governanceStatus: {
@@ -53,11 +59,23 @@ export namespace runSurfaceVerification {
       nullable: false;
       type: 'string';
     };
-    passCount: {
-      displayName: 'PassCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    passed: {
+      displayName: 'Passed';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,8 +89,8 @@ export namespace runSurfaceVerification {
       nullable: false;
       type: 'string';
     };
-    verificationId: {
-      displayName: 'VerificationId';
+    verificationDigest: {
+      displayName: 'VerificationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,10 +98,10 @@ export namespace runSurfaceVerification {
   };
 
   /**
-   * Executes verify-harai-surface checks against the deployed bundle and records results.
+   * Executes a surface verification run to check the integrity of the harai appview against the source tree.
    */
   export interface Params {
-    readonly allPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly checkedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,25 +109,31 @@ export namespace runSurfaceVerification {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly failCount: ActionParam.PrimitiveType<'integer'>;
+    readonly fileCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly passed: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verificationId: ActionParam.PrimitiveType<'string'>;
+    readonly verificationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes verify-harai-surface checks against the deployed bundle and records results.
+     * Executes a surface verification run to check the integrity of the harai appview against the source tree.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runSurfaceVerification.Params,
@@ -124,28 +148,31 @@ export namespace runSurfaceVerification {
 }
 
 /**
- * Executes verify-harai-surface checks against the deployed bundle and records results.
+ * Executes a surface verification run to check the integrity of the harai appview against the source tree.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [allPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} checkedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} failCount
+ * @param {ActionParam.PrimitiveType<"integer">} [fileCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} passCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} passed
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verificationId
+ * @param {ActionParam.PrimitiveType<"string">} verificationDigest
  */
 export interface runSurfaceVerification extends ActionDefinition<runSurfaceVerification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runSurfaceVerification';
-    description: 'Executes verify-harai-surface checks against the deployed bundle and records results.';
+    description: 'Executes a surface verification run to check the integrity of the harai appview against the source tree.';
     displayName: 'Run Surface Verification';
     modifiedEntities: {
       SurfaceVerification: {
