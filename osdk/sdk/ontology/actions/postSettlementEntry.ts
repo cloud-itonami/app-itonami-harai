@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace postSettlementEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amountYen: {
-      displayName: 'AmountYen';
+    amount: {
+      displayName: 'Amount';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,11 +41,17 @@ export namespace postSettlementEntry {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    entrySequence: {
+      displayName: 'EntrySequence';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,14 +71,20 @@ export namespace postSettlementEntry {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     postedAt: {
       displayName: 'PostedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    railId: {
-      displayName: 'RailId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +104,12 @@ export namespace postSettlementEntry {
   };
 
   /**
-   * Posts a new immutable ledger entry recording a payment or clearing event on the harai rail.
+   * Posts a new immutable ledger entry recording a settlement amount on a given rail.
    */
   export interface Params {
-    readonly amountYen: ActionParam.PrimitiveType<'integer'>;
+    readonly amount: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +117,9 @@ export namespace postSettlementEntry {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly entrySequence: ActionParam.PrimitiveType<'integer'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -105,9 +127,11 @@ export namespace postSettlementEntry {
 
     readonly isReversed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly postedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly railId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly postedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace postSettlementEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Posts a new immutable ledger entry recording a payment or clearing event on the harai rail.
+     * Posts a new immutable ledger entry recording a settlement amount on a given rail.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: postSettlementEntry.Params,
@@ -132,29 +156,32 @@ export namespace postSettlementEntry {
 }
 
 /**
- * Posts a new immutable ledger entry recording a payment or clearing event on the harai rail.
+ * Posts a new immutable ledger entry recording a settlement amount on a given rail.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} amountYen
+ * @param {ActionParam.PrimitiveType<"double">} amount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} currencyCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entryId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} entrySequence
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isReversed]
- * @param {ActionParam.PrimitiveType<"timestamp">} postedAt
- * @param {ActionParam.PrimitiveType<"string">} [railId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [postedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface postSettlementEntry extends ActionDefinition<postSettlementEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'postSettlementEntry';
-    description: 'Posts a new immutable ledger entry recording a payment or clearing event on the harai rail.';
+    description: 'Posts a new immutable ledger entry recording a settlement amount on a given rail.';
     displayName: 'Post Settlement Entry';
     modifiedEntities: {
       LedgerEntry: {

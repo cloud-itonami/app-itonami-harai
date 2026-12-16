@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,76 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-harai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objHaraiRoute = defineObject({
+  apiName: "HaraiRoute",
+  displayName: "Harai Route",
+  pluralDisplayName: "Harai Routes",
+  description: "A routing decision that determines which handler responds to an incoming payment or settlement request.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    routePath: str(),
+    handlerRef: str(),
+    isActive: bool(),
+    lastActivatedAt: ts(),
+    priority: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objSettlementRail = defineObject({
   apiName: "SettlementRail",
   displayName: "Settlement Rail",
   pluralDisplayName: "Settlement Rails",
-  description: "A named settlement rail (清算路) that routes payment clearing between counterparties.",
-  primaryKeyPropertyApiName: "railId",
-  titlePropertyApiName: "railId",
+  description: "A settlement rail representing a payment clearing channel through which funds are transferred between parties.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    railId: str(),
-    railName: str(),
-    clearingCycleMinutes: int(),
-    isActive: bool(),
-    lastActivatedAt: ts(),
-    routeId: str(),
-    verificationId: str(),
-    registryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    railCode: str(),
+    clearingCurrency: str(),
+    isActivated: bool(),
+    activatedAt: ts(),
+    maxSettlementAmount: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -110,67 +182,24 @@ export const objLedgerEntry = defineObject({
   apiName: "LedgerEntry",
   displayName: "Ledger Entry",
   pluralDisplayName: "Ledger Entrys",
-  description: "An immutable entry in the harai ledger recording a payment or clearing event.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
+  description: "An immutable record of a payment or settlement posting within the kotoba ledger.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entryId: str(),
-    amountYen: int(),
+    entityId: str(),
+    entrySequence: int(),
+    amount: dbl(),
     currencyCode: str(),
     postedAt: ts(),
     isReversed: bool(),
-    railId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHaraiRoute = defineObject({
-  apiName: "HaraiRoute",
-  displayName: "Harai Route",
-  pluralDisplayName: "Harai Routes",
-  description: "A routing rule that determines which handler responds to an incoming payment request.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    routeId: str(),
-    pathPattern: str(),
-    handlerRef: str(),
-    priority: int(),
-    isEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSurfaceVerification = defineObject({
-  apiName: "SurfaceVerification",
-  displayName: "Surface Verification",
-  pluralDisplayName: "Surface Verifications",
-  description: "A verification run that checks the deployed bundle against source tree expectations.",
-  primaryKeyPropertyApiName: "verificationId",
-  titlePropertyApiName: "verificationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    verificationId: str(),
-    checkedAt: ts(),
-    passCount: int(),
-    failCount: int(),
-    allPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,128 +209,204 @@ export const objKotobaRegistry = defineObject({
   apiName: "KotobaRegistry",
   displayName: "Kotoba Registry",
   pluralDisplayName: "Kotoba Registrys",
-  description: "The kotoba TypeScript ledger library registry that defines domain identifiers and capabilities.",
-  primaryKeyPropertyApiName: "registryId",
-  titlePropertyApiName: "registryId",
+  description: "A registry of kotoba symbols (S-form identifiers) used for domain governance and semantic binding.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    registryId: str(),
-    registeredSymbols: int(),
-    registryVersion: str(),
-    isPublished: bool(),
-    publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    symbolName: str(),
+    symbolType: str(),
+    isRegistered: bool(),
+    registeredAt: ts(),
+    version: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkRailCarriesEntry = defineLink({
-  apiName: "railCarriesEntry",
+export const objSurfaceVerification = defineObject({
+  apiName: "SurfaceVerification",
+  displayName: "Surface Verification",
+  pluralDisplayName: "Surface Verifications",
+  description: "A verification run that checks the integrity and correctness of the harai appview surface against the source tree.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    verificationDigest: str(),
+    passed: bool(),
+    checkedAt: ts(),
+    fileCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkHaraiRouteSettlementRail = defineLink({
+  apiName: "haraiRouteSettlementRail",
+  one: {
+    object: objHaraiRoute,
+    metadata: {
+      apiName: "settlementRails",
+      displayName: "settlementRails",
+      pluralDisplayName: "settlementRails",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSettlementRail,
+    metadata: {
+      apiName: "haraiRoutes",
+      displayName: "haraiRoutes",
+      pluralDisplayName: "haraiRoutes",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSettlementRailLedgerEntry = defineLink({
+  apiName: "settlementRailLedgerEntry",
   one: {
     object: objSettlementRail,
     metadata: {
-      apiName: "carriedEntries",
-      displayName: "carriedEntries",
-      pluralDisplayName: "carriedEntries",
+      apiName: "ledgerEntries",
+      displayName: "ledgerEntries",
+      pluralDisplayName: "ledgerEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLedgerEntry,
     metadata: {
-      apiName: "carryingRail",
-      displayName: "carryingRail",
-      pluralDisplayName: "carryingRail",
+      apiName: "settlementRail",
+      displayName: "settlementRail",
+      pluralDisplayName: "settlementRail",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "railId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteDispatchesToRail = defineLink({
-  apiName: "routeDispatchesToRail",
-  one: {
-    object: objHaraiRoute,
-    metadata: {
-      apiName: "dispatchedRails",
-      displayName: "dispatchedRails",
-      pluralDisplayName: "dispatchedRails",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSettlementRail,
-    metadata: {
-      apiName: "dispatchingRoute",
-      displayName: "dispatchingRoute",
-      pluralDisplayName: "dispatchingRoute",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "routeId",
-});
-
-export const linkVerificationCoversRail = defineLink({
-  apiName: "verificationCoversRail",
-  one: {
-    object: objSurfaceVerification,
-    metadata: {
-      apiName: "coveredRails",
-      displayName: "coveredRails",
-      pluralDisplayName: "coveredRails",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSettlementRail,
-    metadata: {
-      apiName: "coveringVerification",
-      displayName: "coveringVerification",
-      pluralDisplayName: "coveringVerification",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "verificationId",
-});
-
-export const linkRegistryDefinesRail = defineLink({
-  apiName: "registryDefinesRail",
+export const linkKotobaRegistrySurfaceVerification = defineLink({
+  apiName: "kotobaRegistrySurfaceVerification",
   one: {
     object: objKotobaRegistry,
     metadata: {
-      apiName: "definedRails",
-      displayName: "definedRails",
-      pluralDisplayName: "definedRails",
+      apiName: "surfaceVerifications",
+      displayName: "surfaceVerifications",
+      pluralDisplayName: "surfaceVerifications",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSettlementRail,
+    object: objSurfaceVerification,
     metadata: {
-      apiName: "definingRegistry",
-      displayName: "definingRegistry",
-      pluralDisplayName: "definingRegistry",
+      apiName: "kotobaRegistry",
+      displayName: "kotobaRegistry",
+      pluralDisplayName: "kotobaRegistry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "registryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionPostSettlementEntry = defineCreateObjectAction({
-  objectType: objLedgerEntry,
-  apiName: "post-settlement-entry",
-  displayName: "Post Settlement Entry",
-  description: "Posts a new immutable ledger entry recording a payment or clearing event on the harai rail.",
+export const linkHaraiRouteSurfaceVerification = defineLink({
+  apiName: "haraiRouteSurfaceVerification",
+  one: {
+    object: objHaraiRoute,
+    metadata: {
+      apiName: "surfaceVerifications",
+      displayName: "surfaceVerifications",
+      pluralDisplayName: "surfaceVerifications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSurfaceVerification,
+    metadata: {
+      apiName: "haraiRoutes",
+      displayName: "haraiRoutes",
+      pluralDisplayName: "haraiRoutes",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "haraiPaymentSettlementToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "haraiPaymentSettlementGovernedRecords",
+      displayName: "haraiPaymentSettlementGovernedRecords",
+      pluralDisplayName: "haraiPaymentSettlementGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHaraiRoute,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "haraiPaymentSettlementToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "haraiPaymentSettlementDomainItems",
+      displayName: "haraiPaymentSettlementDomainItems",
+      pluralDisplayName: "haraiPaymentSettlementDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHaraiRoute,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionEnableHaraiRoute = defineCreateObjectAction({
+  objectType: objHaraiRoute,
+  apiName: "enable-harai-route",
+  displayName: "Enable Harai Route",
+  description: "Activates a harai route so that it can respond to incoming payment or settlement requests.",
   status: "active",
   parameterConfiguration: {
-    entryId: reqStr(),
-    amountYen: reqInt(),
-    currencyCode: reqStr(),
-    postedAt: reqTs(),
+    entityId: reqStr(),
+    routePath: reqStr(),
+    handlerRef: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -314,13 +419,13 @@ export const actionActivateSettlementRail = defineCreateObjectAction({
   objectType: objSettlementRail,
   apiName: "activate-settlement-rail",
   displayName: "Activate Settlement Rail",
-  description: "Activates a settlement rail and records the activation timestamp.",
+  description: "Activates a settlement rail to permit clearing operations through the specified channel.",
   status: "active",
   parameterConfiguration: {
-    railId: reqStr(),
-    railName: reqStr(),
-    clearingCycleMinutes: reqInt(),
-    isActive: reqBool(),
+    entityId: reqStr(),
+    railCode: reqStr(),
+    clearingCurrency: reqStr(),
+    isActivated: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -329,17 +434,17 @@ export const actionActivateSettlementRail = defineCreateObjectAction({
   },
 });
 
-export const actionRunSurfaceVerification = defineCreateObjectAction({
-  objectType: objSurfaceVerification,
-  apiName: "run-surface-verification",
-  displayName: "Run Surface Verification",
-  description: "Executes verify-harai-surface checks against the deployed bundle and records results.",
+export const actionPostSettlementEntry = defineCreateObjectAction({
+  objectType: objLedgerEntry,
+  apiName: "post-settlement-entry",
+  displayName: "Post Settlement Entry",
+  description: "Posts a new immutable ledger entry recording a settlement amount on a given rail.",
   status: "active",
   parameterConfiguration: {
-    verificationId: reqStr(),
-    checkedAt: reqTs(),
-    passCount: reqInt(),
-    failCount: reqInt(),
+    entityId: reqStr(),
+    entrySequence: reqInt(),
+    amount: reqDbl(),
+    currencyCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -352,13 +457,13 @@ export const actionRegisterKotobaSymbol = defineCreateObjectAction({
   objectType: objKotobaRegistry,
   apiName: "register-kotoba-symbol",
   displayName: "Register Kotoba Symbol",
-  description: "Registers a new domain symbol in the kotoba TypeScript ledger library registry.",
+  description: "Registers a new kotoba symbol in the registry for domain governance and semantic binding.",
   status: "active",
   parameterConfiguration: {
-    registryId: reqStr(),
-    registeredSymbols: reqInt(),
-    registryVersion: reqStr(),
-    isPublished: reqBool(),
+    entityId: reqStr(),
+    symbolName: reqStr(),
+    symbolType: reqStr(),
+    isRegistered: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,17 +472,17 @@ export const actionRegisterKotobaSymbol = defineCreateObjectAction({
   },
 });
 
-export const actionEnableHaraiRoute = defineCreateObjectAction({
-  objectType: objHaraiRoute,
-  apiName: "enable-harai-route",
-  displayName: "Enable Harai Route",
-  description: "Enables a routing rule so that matching payment requests are dispatched to the designated handler.",
+export const actionRunSurfaceVerification = defineCreateObjectAction({
+  objectType: objSurfaceVerification,
+  apiName: "run-surface-verification",
+  displayName: "Run Surface Verification",
+  description: "Executes a surface verification run to check the integrity of the harai appview against the source tree.",
   status: "active",
   parameterConfiguration: {
-    routeId: reqStr(),
-    pathPattern: reqStr(),
-    handlerRef: reqStr(),
-    priority: reqInt(),
+    entityId: reqStr(),
+    verificationDigest: reqStr(),
+    passed: reqBool(),
+    checkedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

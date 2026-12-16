@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-harai
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.haraipaymentsettlement.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-harai")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 1902)
+    (:md/sha256 "ca3ec333b3ee11d43a6592d7e431c49d4b645aca457872af1d653ed5ba0be2b2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 12420)
+    (:md/sha256 "de6c7a3e9db43c36bab13d1c3936f8409937bc50f7da9f5a5c1a906519ee176c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 20747)
+    (:md/sha256 "66eaa8cc34b16e4b9b06221398e26a4e630e8b0b33cb63e7664c6faf377d263b"))
+
+)

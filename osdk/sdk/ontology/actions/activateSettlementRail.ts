@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateSettlementRail {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    clearingCycleMinutes: {
-      displayName: 'ClearingCycleMinutes';
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    clearingCurrency: {
+      displayName: 'ClearingCurrency';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,6 +41,12 @@ export namespace activateSettlementRail {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,38 +59,32 @@ export namespace activateSettlementRail {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isActivated: {
+      displayName: 'IsActivated';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    lastActivatedAt: {
-      displayName: 'LastActivatedAt';
+    maxSettlementAmount: {
+      displayName: 'MaxSettlementAmount';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
     };
-    railId: {
-      displayName: 'RailId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    railName: {
-      displayName: 'RailName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    registryId: {
-      displayName: 'RegistryId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    routeId: {
-      displayName: 'RouteId';
+    railCode: {
+      displayName: 'RailCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -89,51 +101,47 @@ export namespace activateSettlementRail {
       nullable: false;
       type: 'string';
     };
-    verificationId: {
-      displayName: 'VerificationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Activates a settlement rail and records the activation timestamp.
+   * Activates a settlement rail to permit clearing operations through the specified channel.
    */
   export interface Params {
-    readonly clearingCycleMinutes: ActionParam.PrimitiveType<'integer'>;
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly clearingCurrency: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActivated: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastActivatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly maxSettlementAmount?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly railId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly railName: ActionParam.PrimitiveType<'string'>;
+    readonly railCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly registryId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly routeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verificationId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a settlement rail and records the activation timestamp.
+     * Activates a settlement rail to permit clearing operations through the specified channel.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateSettlementRail.Params,
@@ -148,31 +156,32 @@ export namespace activateSettlementRail {
 }
 
 /**
- * Activates a settlement rail and records the activation timestamp.
+ * Activates a settlement rail to permit clearing operations through the specified channel.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} clearingCycleMinutes
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} clearingCurrency
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivatedAt]
- * @param {ActionParam.PrimitiveType<"string">} railId
- * @param {ActionParam.PrimitiveType<"string">} railName
- * @param {ActionParam.PrimitiveType<"string">} [registryId]
- * @param {ActionParam.PrimitiveType<"string">} [routeId]
+ * @param {ActionParam.PrimitiveType<"boolean">} isActivated
+ * @param {ActionParam.PrimitiveType<"double">} [maxSettlementAmount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} railCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [verificationId]
  */
 export interface activateSettlementRail extends ActionDefinition<activateSettlementRail.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateSettlementRail';
-    description: 'Activates a settlement rail and records the activation timestamp.';
+    description: 'Activates a settlement rail to permit clearing operations through the specified channel.';
     displayName: 'Activate Settlement Rail';
     modifiedEntities: {
       SettlementRail: {

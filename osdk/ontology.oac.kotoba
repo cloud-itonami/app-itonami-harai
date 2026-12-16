@@ -6,98 +6,117 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-harai")
   (:iri-base "https://itonami.cloud/ns/harai-payment-settlement#")
-
-  (class :harai-payment-settlement/SettlementRail
-    (:extends [:kotoba/Resource])
-    (:implements [:harai-payment-settlement/DomainGovernedArtifact])
-    (:primary-key :harai-payment-settlement/railId)
-    (:required [:harai-payment-settlement/railId :harai-payment-settlement/railName :harai-payment-settlement/clearingCycleMinutes :harai-payment-settlement/isActive :harai-payment-settlement/lastActivatedAt :harai-payment-settlement/routeId :harai-payment-settlement/verificationId :harai-payment-settlement/registryId])
-    (:invariant "A SettlementRail must not have any LedgerEntry with isReversed=true linked via railCarriesEntry.")
-    (:meaning "Domain invariant enforcing that a settlement rail cannot carry reversed ledger entries."))
-
-  (class :harai-payment-settlement/LedgerEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:harai-payment-settlement/DomainGovernedArtifact])
-    (:primary-key :harai-payment-settlement/entryId)
-    (:required [:harai-payment-settlement/entryId :harai-payment-settlement/amountYen :harai-payment-settlement/currencyCode :harai-payment-settlement/postedAt :harai-payment-settlement/isReversed :harai-payment-settlement/railId])
-    (:invariant "No two HaraiRoute instances may share the same priority value within the same pathPattern scope.")
-    (:meaning "Domain invariant ensuring route priority uniqueness."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :harai-payment-settlement/HaraiRoute
     (:extends [:kotoba/Resource])
-    (:implements [:harai-payment-settlement/DomainGovernedArtifact])
-    (:primary-key :harai-payment-settlement/routeId)
-    (:required [:harai-payment-settlement/routeId :harai-payment-settlement/pathPattern :harai-payment-settlement/handlerRef :harai-payment-settlement/priority :harai-payment-settlement/isEnabled])
-    (:invariant "A LedgerEntry once posted (postedAt is set) must never have its amountYen or currencyCode modified.")
-    (:meaning "Domain invariant enforcing append-only ledger semantics."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :harai-payment-settlement/entityId)
+    (:required [:harai-payment-settlement/entityId :harai-payment-settlement/routePath :harai-payment-settlement/handlerRef :harai-payment-settlement/isActive :harai-payment-settlement/lastActivatedAt :harai-payment-settlement/priority])
+    (:invariant "A HaraiRoute must be in exactly one state: active or inactive. Activation requires a valid handlerRef and must not create a duplicate active")
+    (:meaning "governance"))
 
-  (class :harai-payment-settlement/SurfaceVerification
+  (class :harai-payment-settlement/SettlementRail
     (:extends [:kotoba/Resource])
-    (:implements [:harai-payment-settlement/DomainGovernedArtifact])
-    (:primary-key :harai-payment-settlement/verificationId)
-    (:required [:harai-payment-settlement/verificationId :harai-payment-settlement/checkedAt :harai-payment-settlement/passCount :harai-payment-settlement/failCount :harai-payment-settlement/allPassed])
-    (:invariant "For any SurfaceVerification, passCount + failCount must equal the total number of checks executed.")
-    (:meaning "Domain invariant requiring all checks to be accounted for."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :harai-payment-settlement/entityId)
+    (:required [:harai-payment-settlement/entityId :harai-payment-settlement/railCode :harai-payment-settlement/clearingCurrency :harai-payment-settlement/isActivated :harai-payment-settlement/activatedAt :harai-payment-settlement/maxSettlementAmount])
+    (:invariant "A SettlementRail cannot be activated unless its clearingCurrency is a valid ISO 4217 code and its maxSettlementAmount is strictly positive.")
+    (:meaning "integrity"))
+
+  (class :harai-payment-settlement/LedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :harai-payment-settlement/entityId)
+    (:required [:harai-payment-settlement/entityId :harai-payment-settlement/entrySequence :harai-payment-settlement/amount :harai-payment-settlement/currencyCode :harai-payment-settlement/postedAt :harai-payment-settlement/isReversed])
+    (:invariant "Once a LedgerEntry is posted, its amount, currencyCode, and postedAt fields must never be modified. Only the isReversed flag may be toggled,")
+    (:meaning "immutability"))
 
   (class :harai-payment-settlement/KotobaRegistry
     (:extends [:kotoba/Resource])
-    (:implements [:harai-payment-settlement/DomainGovernedArtifact])
-    (:primary-key :harai-payment-settlement/registryId)
-    (:required [:harai-payment-settlement/registryId :harai-payment-settlement/registeredSymbols :harai-payment-settlement/registryVersion :harai-payment-settlement/isPublished :harai-payment-settlement/publishedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The kotoba TypeScript ledger library registry that defines domain identifiers and capabilities."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :harai-payment-settlement/entityId)
+    (:required [:harai-payment-settlement/entityId :harai-payment-settlement/symbolName :harai-payment-settlement/symbolType :harai-payment-settlement/isRegistered :harai-payment-settlement/registeredAt :harai-payment-settlement/version])
+    (:invariant "No two KotobaRegistry entries may share the same symbolName. A symbol can only be re-registered by incrementing its version.")
+    (:meaning "uniqueness"))
 
-  (relation :harai-payment-settlement/railCarriesEntry
-    (:from :harai-payment-settlement/SettlementRail)
-    (:to :harai-payment-settlement/LedgerEntry)
-    (:foreign-key :harai-payment-settlement/railId))
+  (class :harai-payment-settlement/SurfaceVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :harai-payment-settlement/entityId)
+    (:required [:harai-payment-settlement/entityId :harai-payment-settlement/verificationDigest :harai-payment-settlement/passed :harai-payment-settlement/checkedAt :harai-payment-settlement/fileCount])
+    (:invariant "A SurfaceVerification with executionMode VALIDATE_AND_EXECUTE must have a verificationDigest that matches the current source tree digest com")
+    (:meaning "binding"))
 
-  (relation :harai-payment-settlement/routeDispatchesToRail
+  (relation :harai-payment-settlement/haraiRouteSettlementRail
     (:from :harai-payment-settlement/HaraiRoute)
     (:to :harai-payment-settlement/SettlementRail)
-    (:foreign-key :harai-payment-settlement/routeId))
+    (:foreign-key :harai-payment-settlement/entityId))
 
-  (relation :harai-payment-settlement/verificationCoversRail
-    (:from :harai-payment-settlement/SurfaceVerification)
-    (:to :harai-payment-settlement/SettlementRail)
-    (:foreign-key :harai-payment-settlement/verificationId))
+  (relation :harai-payment-settlement/settlementRailLedgerEntry
+    (:from :harai-payment-settlement/SettlementRail)
+    (:to :harai-payment-settlement/LedgerEntry)
+    (:foreign-key :harai-payment-settlement/entityId))
 
-  (relation :harai-payment-settlement/registryDefinesRail
+  (relation :harai-payment-settlement/kotobaRegistrySurfaceVerification
     (:from :harai-payment-settlement/KotobaRegistry)
-    (:to :harai-payment-settlement/SettlementRail)
-    (:foreign-key :harai-payment-settlement/registryId))
+    (:to :harai-payment-settlement/SurfaceVerification)
+    (:foreign-key :harai-payment-settlement/entityId))
 
-  (action :harai-payment-settlement/post-settlement-entry
-    (:target :harai-payment-settlement/LedgerEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Posts a new immutable ledger entry recording a payment or clearing event on the harai rail."))
+  (relation :harai-payment-settlement/haraiRouteSurfaceVerification
+    (:from :harai-payment-settlement/HaraiRoute)
+    (:to :harai-payment-settlement/SurfaceVerification)
+    (:foreign-key :harai-payment-settlement/entityId))
 
-  (action :harai-payment-settlement/activate-settlement-rail
-    (:target :harai-payment-settlement/SettlementRail)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Activates a settlement rail and records the activation timestamp."))
+  (cross-relation :harai-payment-settlement/haraiPaymentSettlementToRepositoryAnchor
+    (:from :harai-payment-settlement/HaraiRoute)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :harai-payment-settlement/repositoryAnchorId))
 
-  (action :harai-payment-settlement/run-surface-verification
-    (:target :harai-payment-settlement/SurfaceVerification)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Executes verify-harai-surface checks against the deployed bundle and records results."))
-
-  (action :harai-payment-settlement/register-kotoba-symbol
-    (:target :harai-payment-settlement/KotobaRegistry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Registers a new domain symbol in the kotoba TypeScript ledger library registry."))
+  (cross-relation :harai-payment-settlement/haraiPaymentSettlementToCanonicalParent
+    (:from :harai-payment-settlement/HaraiRoute)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :harai-payment-settlement/canonicalTargetId))
 
   (action :harai-payment-settlement/enable-harai-route
     (:target :harai-payment-settlement/HaraiRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enables a routing rule so that matching payment requests are dispatched to the designated handler."))
+    (:meaning "Activates a harai route so that it can respond to incoming payment or settlement requests."))
+
+  (action :harai-payment-settlement/activate-settlement-rail
+    (:target :harai-payment-settlement/SettlementRail)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a settlement rail to permit clearing operations through the specified channel."))
+
+  (action :harai-payment-settlement/post-settlement-entry
+    (:target :harai-payment-settlement/LedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Posts a new immutable ledger entry recording a settlement amount on a given rail."))
+
+  (action :harai-payment-settlement/register-kotoba-symbol
+    (:target :harai-payment-settlement/KotobaRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new kotoba symbol in the registry for domain governance and semantic binding."))
+
+  (action :harai-payment-settlement/run-surface-verification
+    (:target :harai-payment-settlement/SurfaceVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a surface verification run to check the integrity of the harai appview against the source tree."))
 
 )
